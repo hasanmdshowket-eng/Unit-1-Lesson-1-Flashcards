@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Unit 1: Ages & Development | Magoosh‑Style Flashcards</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      background: linear-gradient(135deg, #dceee7 0%, #bcd5cc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 750px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(18px);
+      border-radius: 3rem;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.25);
+      padding: 2rem 2rem 2rem 2rem;
+      border: 1px solid rgba(60, 110, 90, 0.4);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #1e5a4c;
+      color: #f4faf7;
+      border-radius: 2.5rem;
+      padding: 1.2rem 1.8rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 10px 20px rgba(20, 70, 50, 0.35);
+    }
+
+    .header h2 {
+      font-size: 1.7rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .timer-box {
+      background: #f6e3c8;
+      color: #1e4f3f;
+      padding: 0.5rem 1.6rem;
+      border-radius: 3rem;
+      font-weight: bold;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.1);
+    }
+
+    .student-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .student-row input {
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      border: 1px solid #3b7862;
+      font-family: 'Times New Roman', serif;
+      font-size: 1rem;
+      width: 220px;
+    }
+
+    .progress-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #eaf5f1;
+      border-radius: 2rem;
+      padding: 0.8rem 1.4rem;
+      margin-bottom: 1.5rem;
+      font-weight: bold;
+      color: #1b4b43;
+    }
+
+    .flashcard-scene {
+      perspective: 1000px;
+      width: 100%;
+      height: 320px;
+      margin-bottom: 1.5rem;
+    }
+
+    .flashcard {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 2rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      text-align: center;
+      background: white;
+      border-left: 8px solid #3b8b6e;
+    }
+
+    .card-back {
+      background: #fbfbf6;
+      transform: rotateY(180deg);
+      border-left-color: #d49b3b;
+    }
+
+    .card-front i {
+      font-size: 3.5rem;
+      color: #2e7d63;
+      margin-bottom: 0.8rem;
+    }
+
+    .card-question {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #144236;
+      line-height: 1.3;
+    }
+
+    .card-answer {
+      font-size: 1.5rem;
+      color: #2b4637;
+      margin-top: 0.5rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.7rem;
+      margin-top: 1.2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      font-family: 'Times New Roman', serif;
+      font-weight: bold;
+      padding: 0.6rem 1.5rem;
+      border-radius: 2.5rem;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .btn-knew {
+      background: #2e7d63;
+      color: white;
+    }
+    .btn-learning {
+      background: #c25b3a;
+      color: white;
+    }
+    .btn-skip {
+      background: #e0e0e0;
+      color: #2d3e3a;
+    }
+    .btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .download-section {
+      margin-top: 1.8rem;
+      display: flex;
+      justify-content: center;
+    }
+    .download-link {
+      background: #d49b3b;
+      color: white;
+      padding: 0.8rem 2.2rem;
+      border-radius: 3rem;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 1.1rem;
+    }
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 500px) {
+      .card-question { font-size: 1.4rem; }
+      .card-answer { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h2><i class="fas fa-layer-group"></i> Health Flashcards</h2>
+    <div class="timer-box" id="timerDisplay">
+      <i class="far fa-clock"></i> <span id="timeLeft">10:00</span>
+    </div>
+  </div>
+
+  <div class="student-row">
+    <label style="font-weight: bold;"><i class="fas fa-user"></i> Your Name:</label>
+    <input type="text" id="studentName" placeholder="Enter name" value="">
+  </div>
+
+  <div class="progress-area">
+    <span id="cardCounter">Card 1 of 30</span>
+    <span><i class="fas fa-check-circle" style="color:#2e7d63;"></i> Knew: <span id="knewCount">0</span></span>
+    <span><i class="fas fa-book-reader" style="color:#c25b3a;"></i> Learning: <span id="learningCount">0</span></span>
+  </div>
+
+  <!-- Flashcard -->
+  <div class="flashcard-scene" id="flashcardScene">
+    <div class="flashcard" id="flashcard">
+      <div class="card-face card-front" id="cardFront">
+        <i id="stageIcon" class="fas fa-baby"></i>
+        <div class="card-question" id="questionText"></div>
+      </div>
+      <div class="card-face card-back" id="cardBack">
+        <div class="card-answer" id="answerText"></div>
+        <div class="btn-group" id="assessmentButtons">
+          <button class="btn btn-knew" id="knewBtn"><i class="fas fa-check"></i> I Knew It</button>
+          <button class="btn btn-learning" id="learningBtn"><i class="fas fa-redo-alt"></i> Still Learning</button>
+          <button class="btn btn-skip" id="skipBtn"><i class="fas fa-forward"></i> Skip</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-buttons">
+    <button class="btn btn-skip" id="prevBtn" disabled><i class="fas fa-arrow-left"></i> Previous</button>
+    <button class="btn btn-skip" id="nextBtn" disabled><i class="fas fa-arrow-right"></i> Next</button>
+  </div>
+
+  <div class="download-section" id="downloadArea">
+    <a id="downloadWordLink" class="download-link hidden" href="#" download="Flashcard_Report.doc">
+      <i class="fas fa-file-word"></i> Download Word Report
+    </a>
+    <button class="btn btn-knew hidden" id="finishEarlyBtn"><i class="fas fa-flag-checkered"></i> Finish & Get Report</button>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // --- Flashcard Data (30 Magoosh-style cards) ---
+    const flashcards = [
+      { q: "What is the age range for Infancy?", a: "0–2 years", icon: "fa-baby" },
+      { q: "Preschool age covers which years?", a: "3–6 years", icon: "fa-child" },
+      { q: "School Age spans from ___ to ___ years.", a: "7–12 years", icon: "fa-school" },
+      { q: "Adolescence is defined as which age range?", a: "13–19 years", icon: "fa-user-graduate" },
+      { q: "Adulthood covers ages:", a: "20–59 years", icon: "fa-briefcase" },
+      { q: "Old Age begins at age:", a: "60 years and above", icon: "fa-crown" },
+      { q: "Rapid growth, crawling, and walking are physical changes of which stage?", a: "Infancy (0–2 years)", icon: "fa-baby" },
+      { q: "Improved coordination and self-feeding occur in which stage?", a: "Preschool Age (3–6 years)", icon: "fa-child" },
+      { q: "Steady growth and permanent teeth are typical of:", a: "School Age (7–12 years)", icon: "fa-school" },
+      { q: "Puberty and rapid height changes mark which life stage?", a: "Adolescence (13–19 years)", icon: "fa-user-graduate" },
+      { q: "Fully grown, stable health, and reproduction readiness describe:", a: "Adulthood (20–59 years)", icon: "fa-briefcase" },
+      { q: "Physical decline, frailty, and sensory loss characterise:", a: "Old Age (60+ years)", icon: "fa-crown" },
+      { q: "Basic emotions (calmness, anger, fear) and attachment are seen in:", a: "Infancy", icon: "fa-baby" },
+      { q: "Strong reactions like tantrums and jealousy occur during:", a: "Preschool Age", icon: "fa-child" },
+      { q: "Complex emotions and risk of stress are common in:", a: "School Age", icon: "fa-school" },
+      { q: "Mood swings ('storm and stress') and self-identity develop in:", a: "Adolescence", icon: "fa-user-graduate" },
+      { q: "Emotional stability and maturity characterise:", a: "Adulthood", icon: "fa-briefcase" },
+      { q: "Loneliness and nostalgia are frequent emotions in:", a: "Old Age", icon: "fa-crown" },
+      { q: "Imitation, eye contact, and babbling describe social development in:", a: "Infancy", icon: "fa-baby" },
+      { q: "Group play and independence appear in:", a: "Preschool Age", icon: "fa-child" },
+      { q: "Peer relationships and focus on learning characterise:", a: "School Age", icon: "fa-school" },
+      { q: "Peer influence, imitation of idols, and group loyalty are typical of:", a: "Adolescence", icon: "fa-user-graduate" },
+      { q: "Family, work, and problem-solving define social life in:", a: "Adulthood", icon: "fa-briefcase" },
+      { q: "Focus on family and wisdom are key in:", a: "Old Age", icon: "fa-crown" },
+      { q: "Which vaccines are given at birth?", a: "BCG and HBV", icon: "fa-syringe" },
+      { q: "At what age is the MMR vaccine administered?", a: "9–10 months", icon: "fa-syringe" },
+      { q: "DPT5 and OPV5 are given at:", a: "4 years", icon: "fa-syringe" },
+      { q: "The JE1 vaccine is given at:", a: "1 year", icon: "fa-syringe" },
+      { q: "What term describes the mood swings in adolescence?", a: '"Storm and stress"', icon: "fa-cloud-sun-rain" },
+      { q: "True or False: Human development only happens during childhood.", a: "False – it is a lifelong process.", icon: "fa-lightbulb" }
+    ];
+
+    // --- State ---
+    let currentCard = 0;
+    let flipped = false;
+    let assessments = new Array(flashcards.length).fill(null); // null, 'knew', 'learning', 'skipped'
+    let knewCount = 0;
+    let learningCount = 0;
+    let timerInterval;
+    let timeSeconds = 10 * 60; // 10 minutes
+    let timerExpired = false;
+    let reportGenerated = false;
+
+    // DOM elements
+    const flashcardEl = document.getElementById('flashcard');
+    const questionText = document.getElementById('questionText');
+    const answerText = document.getElementById('answerText');
+    const stageIcon = document.getElementById('stageIcon');
+    const cardCounter = document.getElementById('cardCounter');
+    const knewCountSpan = document.getElementById('knewCount');
+    const learningCountSpan = document.getElementById('learningCount');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const knewBtn = document.getElementById('knewBtn');
+    const learningBtn = document.getElementById('learningBtn');
+    const skipBtn = document.getElementById('skipBtn');
+    const downloadLink = document.getElementById('downloadWordLink');
+    const finishEarlyBtn = document.getElementById('finishEarlyBtn');
+    const timerDisplay = document.getElementById('timeLeft');
+    const studentNameInput = document.getElementById('studentName');
+
+    // --- Functions ---
+    function loadCard(index) {
+      const card = flashcards[index];
+      questionText.textContent = card.q;
+      answerText.textContent = card.a;
+      // update icon
+      stageIcon.className = `fas ${card.icon}`;
+      // reset flip
+      if (flipped) {
+        flashcardEl.classList.remove('flipped');
+        flipped = false;
+      }
+      // disable assessment buttons until flipped
+      updateNavButtons();
+      cardCounter.textContent = `Card ${index+1} of ${flashcards.length}`;
+    }
+
+    function flipCard() {
+      if (timerExpired && !flipped) return; // no flip after time? maybe allow.
+      flashcardEl.classList.toggle('flipped');
+      flipped = !flipped;
+    }
+
+    function recordAssessment(type) {
+      if (assessments[currentCard] !== null) return; // already assessed
+      assessments[currentCard] = type;
+      if (type === 'knew') knewCount++;
+      else if (type === 'learning') learningCount++;
+      // update counts
+      knewCountSpan.textContent = knewCount;
+      learningCountSpan.textContent = learningCount;
+      // auto advance to next card after short delay
+      setTimeout(() => {
+        if (currentCard < flashcards.length - 1) {
+          currentCard++;
+          loadCard(currentCard);
+        } else {
+          // finished all cards
+          checkCompletion();
+        }
+      }, 300);
+    }
+
+    function skipCard() {
+      if (assessments[currentCard] === null) {
+        assessments[currentCard] = 'skipped';
+      }
+      if (currentCard < flashcards.length - 1) {
+        currentCard++;
+        loadCard(currentCard);
+      } else {
+        checkCompletion();
+      }
+    }
+
+    function checkCompletion() {
+      // if all cards assessed or time up, reveal download
+      const allDone = assessments.every(a => a !== null);
+      if (allDone || timerExpired) {
+        finishEarlyBtn.classList.add('hidden');
+        generateReport();
+      }
+    }
+
+    function updateNavButtons() {
+      prevBtn.disabled = currentCard === 0;
+      nextBtn.disabled = currentCard === flashcards.length - 1;
+    }
+
+    // Timer
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        timeSeconds--;
+        updateTimerDisplay();
+        if (timeSeconds <= 0) {
+          clearInterval(timerInterval);
+          timerExpired = true;
+          timerDisplay.textContent = "00:00";
+          alert("⏰ Time is up! You can now download your report.");
+          generateReport();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timeSeconds / 60);
+      const secs = timeSeconds % 60;
+      timerDisplay.textContent = `${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+      if (timeSeconds <= 30) timerDisplay.style.color = '#b34141';
+    }
+
+    // Word Report Generation
+    function generateReport() {
+      if (reportGenerated) return;
+      reportGenerated = true;
+      clearInterval(timerInterval);
+      const studentName = studentNameInput.value.trim() || 'Student';
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-GB');
+      const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+      let wordHTML = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head><meta charset='utf-8'><title>Flashcard Report</title>
+      <style>
+        body { font-family: 'Times New Roman', serif; margin: 2cm; }
+        h2 { color: #1e5a4c; }
+        table { border-collapse: collapse; width: 100%; margin:1em 0; }
+        th { background: #1e5a4c; color: white; padding: 6px; }
+        td, th { border: 1px solid #666; padding: 5px; }
+        .knew { background: #e0f2e2; }
+        .learning { background: #fce4e4; }
+      </style></head><body>
+      <h2>Unit 1: Ages and Development – Flashcard Understanding Check</h2>
+      <p><strong>Student:</strong> ${studentName}</p>
+      <p><strong>Date:</strong> ${dateStr} at ${timeStr}</p>
+      <p><strong>Result Summary:</strong> Knew: ${knewCount} | Still Learning: ${learningCount} | Skipped: ${assessments.filter(a=>a==='skipped').length}</p>
+      <table>
+      <tr><th>#</th><th>Question</th><th>Answer</th><th>Your Assessment</th></tr>`;
+      
+      flashcards.forEach((card, idx) => {
+        const assess = assessments[idx];
+        let assessText = '';
+        let rowClass = '';
+        if (assess === 'knew') { assessText = '✔ Knew It'; rowClass = 'knew'; }
+        else if (assess === 'learning') { assessText = '📘 Still Learning'; rowClass = 'learning'; }
+        else if (assess === 'skipped') { assessText = '⏭ Skipped'; rowClass = ''; }
+        else { assessText = '— Not answered'; }
+        wordHTML += `<tr class="${rowClass}"><td>${idx+1}</td><td>${card.q}</td><td>${card.a}</td><td>${assessText}</td></tr>`;
+      });
+      wordHTML += `</table><p><em>Generated by Health Education Flashcard App</em></p></body></html>`;
+
+      const blob = new Blob([wordHTML], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      downloadLink.href = url;
+      downloadLink.classList.remove('hidden');
+      finishEarlyBtn.classList.add('hidden');
+    }
+
+    // Event Listeners
+    flashcardEl.addEventListener('click', (e) => {
+      // don't flip if clicking assessment buttons
+      if (e.target.closest('button')) return;
+      flipCard();
+    });
+
+    knewBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      recordAssessment('knew');
+    });
+    learningBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      recordAssessment('learning');
+    });
+    skipBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      skipCard();
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentCard > 0) {
+        currentCard--;
+        loadCard(currentCard);
+      }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (currentCard < flashcards.length - 1) {
+        currentCard++;
+        loadCard(currentCard);
+      }
+    });
+
+    finishEarlyBtn.addEventListener('click', () => {
+      if (!reportGenerated) {
+        timerExpired = true;
+        generateReport();
+      }
+    });
+
+    // Initial load
+    loadCard(0);
+    startTimer();
+    finishEarlyBtn.classList.remove('hidden'); // show early finish button
+
+    // Additional: if all cards assessed through navigation, check completion
+    // We'll override after each assessment to auto move, but also manual next might need assessment? 
+    // For manual next, we don't force assessment. So we allow skipping.
+    // If all cards get null? checkCompletion on next/prev? We'll call a general check after any nav.
+    prevBtn.addEventListener('click', checkCompletion);
+    nextBtn.addEventListener('click', checkCompletion);
+    // also after skip and assessment (via recordAssessment and skipCard already call checkCompletion)
+  })();
+</script>
+</body>
+</html>
